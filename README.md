@@ -160,6 +160,7 @@ $srcset = ImageBoss::from($asset)
 
 // Responsive srcset
 {{ imageboss:srcset src="image" preset="hero" }}
+{{ imageboss:srcset src="image" preset="thumbnail" animation="false" }}
 {{ imageboss:srcset src="image" min="300" max="1200" interval="150" }}
 
 // SVG data URI reserving space for the final crop
@@ -190,7 +191,7 @@ Full example:
 | `min(int)` | Minimum width for srcset |
 | `max(int)` | Maximum width for srcset |
 | `interval(int)` | Width step for srcset |
-| `animation(bool)` | Preserve animation for animated GIFs. By default ImageBoss only processes the first frame. |
+| `animation(bool)` | Preserve animation for animated GIFs. By default ImageBoss only processes the first frame. Pass `false` after `preset()` to turn off a preset's animation. |
 | `preset(string)` | Apply preset configuration |
 | `url()` | Generate single URL |
 | `rias()` | Generate URL with `{width}` placeholder for lazysizes RIAS |

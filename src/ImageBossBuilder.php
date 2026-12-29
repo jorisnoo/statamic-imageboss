@@ -99,11 +99,11 @@ class ImageBossBuilder
 
     public function animation(?bool $animation = true): self
     {
-        if (! $animation) {
+        if ($animation === null) {
             return $this;
         }
 
-        $this->animation = true;
+        $this->animation = $animation;
 
         return $this;
     }
