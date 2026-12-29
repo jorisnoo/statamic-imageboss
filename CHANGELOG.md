@@ -2,6 +2,12 @@
 
 All notable changes to `statamic-imageboss` will be documented in this file.
 
+## [0.5.1] - 2026-12-29
+
+### Fixed
+
+- `animation(false)`, or `animation="false"` in Antlers, now turns off the animation of a preset that enables it. Leaving the parameter out keeps the preset's setting.
+
 ## [0.5.0] - 2026-11-19
 
 ### Added
