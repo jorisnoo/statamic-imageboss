@@ -28,3 +28,9 @@ test-coverage:
 
 # Run all checks
 check: lint-check test
+
+# Run the checks GitHub runs, with the installed dependencies
+verify: lint-check
+    composer validate --strict
+    composer audit --locked
+    vendor/bin/pest --ci
