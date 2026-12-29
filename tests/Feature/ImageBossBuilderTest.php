@@ -163,6 +163,18 @@ it('applies animation from preset configuration', function () {
     expect($url)->toContain('animation:true');
 });
 
+it('lets an explicit animation value override the preset', function () {
+    config()->set('statamic.imageboss.presets.loop', ['min' => 300, 'max' => 300, 'ratio' => 1, 'animation' => true]);
+
+    $asset = createMockAsset(path: '/loop.gif');
+
+    $off = (new ImageBossBuilder($asset))->preset('loop')->animation(false)->ratio(2)->srcsetString();
+    $unchanged = (new ImageBossBuilder($asset))->preset('loop')->animation(null)->ratio(2)->srcsetString();
+
+    expect($off)->toBe('https://img.imageboss.me/test-source/cover/300x150/fp-x:0.5,fp-y:0.5,format:auto/assets/loop.gif 300w')
+        ->and($unchanged)->toBe('https://img.imageboss.me/test-source/cover/300x150/fp-x:0.5,fp-y:0.5,format:auto,animation:true/assets/loop.gif 300w');
+});
+
 it('includes focal point in url', function () {
     $asset = createMockAsset(true, '25-75-1');
 

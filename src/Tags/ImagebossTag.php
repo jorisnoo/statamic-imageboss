@@ -54,7 +54,7 @@ class ImagebossTag extends Tags
             ->max($this->params->int('max'))
             ->interval($this->params->int('interval'))
             ->ratio($this->params->float('ratio'))
-            ->animation($this->params->bool('animation'))
+            ->animation($this->params->bool('animation', null))
             ->srcsetString();
     }
 

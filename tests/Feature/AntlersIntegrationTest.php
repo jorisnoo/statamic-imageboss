@@ -25,6 +25,30 @@ it('renders the registered Antlers tag with a real container and mapped disk pat
     expect($rendered)->toBe('https://img.imageboss.me/test-source/width/400/fp-x:0.5,fp-y:0.5,format:auto/storage/summer%20trip/photo..1.jpg');
 });
 
+it('only overrides preset animation when the srcset tag sets it', function (string $parameter, bool $animated) {
+    config([
+        'statamic.imageboss.source' => 'test-source',
+        'statamic.imageboss.presets.loop' => ['min' => 300, 'max' => 300, 'ratio' => 1, 'animation' => true],
+    ]);
+
+    $rendered = (string) Antlers::parse(
+        '{{ imageboss:srcset src="photo" preset="loop" '.$parameter.' ratio="2" }}',
+        ['photo' => createMockAsset(path: '/loop.gif'), 'off' => false, 'unset' => null],
+        true,
+    );
+
+    $options = 'format:auto'.($animated ? ',animation:true' : '');
+
+    expect($rendered)->toBe("https://img.imageboss.me/test-source/cover/300x150/fp-x:0.5,fp-y:0.5,{$options}/assets/loop.gif 300w");
+})->with([
+    'missing' => ['', true],
+    'true' => ['animation="true"', true],
+    'false' => ['animation="false"', false],
+    'false variable' => [':animation="off"', false],
+    'interpolated false variable' => ['animation="{off}"', false],
+    'null variable' => [':animation="unset"', true],
+]);
+
 it('accepts asset queries and collections without treating objects as context keys', function () {
     config(['statamic.imageboss.source' => 'test-source']);
     $asset = createMockAsset();
